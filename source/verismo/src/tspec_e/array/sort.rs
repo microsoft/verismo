@@ -101,6 +101,7 @@ proof fn proof_seq_swap_in_subrange<T>(input: Seq<T>, start: int, end: int, i: i
     ).update(i - start, v).update(j - start, u));
 }
 
+#[verifier::prophetic]
 pub open spec fn spec_less_fn_requires<T, F: FnOnce(T, T) -> bool>(
     less: F,
     speclt: spec_fn(T, T) -> bool,
