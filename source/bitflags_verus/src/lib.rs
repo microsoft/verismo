@@ -533,11 +533,13 @@ macro_rules! __bitflags_verus_one {
                         };
 
                 // -- include operators even when they are defined outside the verus! ------
+                #[verifier::assume_external_impl]
                 impl $crate::traits::FlagsSpecImpl for $name {
                     open spec fn obeys_bitflags_spec() -> bool { true }
                     uninterp spec fn bits_spec(&self) -> Self::Bits;
                 }
 
+                #[verifier::assume_external_impl]
                 impl vstd::std_specs::ops::BitOrSpecImpl for $name {
                     open spec fn obeys_bitor_spec() -> bool { true }
                     open spec fn bitor_req(self, other: $name) -> bool { true }
@@ -545,6 +547,7 @@ macro_rules! __bitflags_verus_one {
                         spec_union(self, other)
                     }
                 }
+                #[verifier::assume_external_impl]
                 impl vstd::std_specs::ops::BitAndSpecImpl for $name {
                     open spec fn obeys_bitand_spec() -> bool { true }
                     open spec fn bitand_req(self, other: $name) -> bool { true }
@@ -552,6 +555,7 @@ macro_rules! __bitflags_verus_one {
                         spec_intersection(self, other)
                     }
                 }
+                #[verifier::assume_external_impl]
                 impl vstd::std_specs::ops::BitXorSpecImpl for $name {
                     open spec fn obeys_bitxor_spec() -> bool { true }
                     open spec fn bitxor_req(self, other: $name) -> bool { true }
@@ -559,6 +563,7 @@ macro_rules! __bitflags_verus_one {
                         spec_symmetric_difference(self, other)
                     }
                 }
+                #[verifier::assume_external_impl]
                 impl vstd::std_specs::ops::SubSpecImpl for $name {
                     open spec fn obeys_sub_spec() -> bool { true }
                     open spec fn sub_req(self, other: $name) -> bool { true }
@@ -566,6 +571,7 @@ macro_rules! __bitflags_verus_one {
                         spec_difference(self, other)
                     }
                 }
+                #[verifier::assume_external_impl]
                 impl vstd::std_specs::ops::NotSpecImpl for $name {
                     open spec fn obeys_not_spec() -> bool { true }
                     open spec fn not_req(self) -> bool { true }
